@@ -1,8 +1,8 @@
 # EX01 Developing a Simple Webserver
-## Date:
+## Date:01/12/2026
 
 ## AIM:
-To develop a simple webserver to serve html pages and display the list of protocols in TCP/IP Protocol Suite.
+To develop a simple webserver to serve html pages and display the Device Specifications of your Laptop.
 
 ## DESIGN STEPS:
 ### Step 1: 
@@ -36,11 +36,71 @@ Start the server script and check for errors.
 Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 
 ## PROGRAM:
+```
+from http.server import HTTPServer, BaseHTTPRequestHandler
+content = """
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>device specifications</title>
+    </head>
+        <body>
+            <h2 align="center">DEVICE SPECIFICATIONS-25016526</h2>
+            <table border="1" cellspacing="2" cellpadding="20">
+                <tr>
+                    <th>S.No</th>
+                    <th>Device specification</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Storage</td>
+                    <td>954 GB</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Graphics card</td>
+                    <td>128 GB</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Installed RAM</td>
+                    <td>16 GB</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Processor</td>
+                    <td>Intel(R)Core(TM) Ultra 5 125H</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Product ID</td>
+                    <td>00342-42784-66091-AAOEM</td>
+                </tr>
 
+            </table>
+        </body>
+    
+</html>
+"""
+class myhandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        print("request received")
+        self.send_response(200)
+        self.send_header('content-type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(content.encode())
+server_address = ('',8000)
+httpd = HTTPServer(server_address,myhandler)
+print("my webserver is running...")
+httpd.serve_forever()
+```
 
 ## OUTPUT:
-
+![alt text](<Screenshot (16).png>)
+![alt text](<Screenshot (17).png>)          <
 
 ## RESULT:
 The program for implementing simple webserver is executed successfully.
+
 
